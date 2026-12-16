@@ -23,6 +23,7 @@ permissions:
       signmaker.set.material: true
       signmaker.redraw: true
       signmaker.transition: true
+      signmaker.list.fonts: true
       signmaker.play: true
       
   signmaker.write:
