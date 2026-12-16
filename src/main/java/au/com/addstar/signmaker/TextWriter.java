@@ -378,7 +378,8 @@ public class TextWriter {
 
         try {
           CharSet font = CharSet.load(fontFile);
-          if (!mFonts.containsKey(font.getName())) {
+          // A font of the same name in the fonts folder overrides the built-in one
+          if (!mFonts.containsKey(font.getName().toLowerCase())) {
             mFonts.put(font.getName().toLowerCase(), font);
             plugin.getLogger().info("Loaded font " + font.getName());
           }
