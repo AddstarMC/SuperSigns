@@ -1,6 +1,6 @@
 package au.com.addstar.signmaker;
 
-import org.apache.commons.lang.Validate;
+import com.google.common.base.Preconditions;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -16,12 +16,12 @@ public class TransitionRunner implements Runnable {
   private int mTime;
 
   public TransitionRunner(TransitionType effect, TextSign sign, String lastText, int time) {
-    Validate.isTrue(sign.getCurrentTransition() == null, "Sign already has a running transition");
+    Preconditions.checkArgument(sign.getCurrentTransition() == null, "Sign already has a running transition");
     CharSet font = TextWriter.getFont(sign.getFont());
-    Validate.notNull(font, "Cannot find font");
+    Preconditions.checkArgument(font != null, "Cannot find font");
 
     mEffect = effect.newTransition();
-    Validate.notNull(mEffect, "Cannot use Transition runner on " + effect);
+    Preconditions.checkArgument(mEffect != null, "Cannot use Transition runner on " + effect);
     mEffect.setOriginal(TextWriter.makeText(lastText, sign.getOrigin(), sign.getFacing(), sign.getJustification()
         , font, sign.getMaterial()), sign.getMaterial());
     mEffect.setNew(TextWriter.makeText(sign.getText(), sign.getOrigin(), sign.getFacing(), sign.getJustification(), font, sign.getMaterial()));
@@ -31,7 +31,7 @@ public class TransitionRunner implements Runnable {
   }
 
   public void start(Plugin plugin) {
-    Validate.isTrue(mSign.getCurrentTransition() == null, "Sign already has a running transition");
+    Preconditions.checkArgument(mSign.getCurrentTransition() == null, "Sign already has a running transition");
     mTask = Bukkit.getScheduler().runTaskTimer(plugin, this, mTime, mTime);
     mSign.setCurrentTransition(this);
   }

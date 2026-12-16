@@ -1,6 +1,6 @@
 package au.com.addstar.signmaker;
 
-import org.apache.commons.lang.Validate;
+import com.google.common.base.Preconditions;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -57,7 +57,7 @@ public class StoredBlocks {
   }
 
   public void apply() {
-    Validate.notNull(mLocation, "No location is set.");
+    Preconditions.checkArgument(mLocation != null, "No location is set.");
     apply(mLocation);
   }
 

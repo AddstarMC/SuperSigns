@@ -1,6 +1,5 @@
 package au.com.addstar.signmaker.script;
 
-import org.apache.commons.lang.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 
@@ -32,7 +31,7 @@ public class Action
 		if (args[0].equalsIgnoreCase("exec"))
 		{
 			mType = ActionType.Exec;
-			mParams = new Object[] {StringUtils.join(args, ' ', 1, args.length)};
+			mParams = new Object[] {joinFrom(args, 1)};
 			return;
 		}
 		
@@ -72,7 +71,7 @@ public class Action
 			break;
 		case Text:
 			validateLength(args, 3, "There is no text specified");
-			mParams = new Object[] {StringUtils.join(args, ' ', 2, args.length).replace("&v", "\n")};
+			mParams = new Object[] {joinFrom(args, 2).replace("&v", "\n")};
 			break;
 		case Change:
 			validateLength(args, 5, "Expected: change <effect> <speed> <text>");
@@ -141,7 +140,7 @@ public class Action
 			throw new IllegalArgumentException("Speed must be number 1 or greater");
 		}
 		
-		String text = StringUtils.join(args, ' ', 4, args.length);
+		String text = joinFrom(args, 4);
 		text = text.replace("&v", "\n");
 		
 		mParams = new Object[] {type, speed, text};
@@ -206,5 +205,12 @@ public class Action
 	public TextSign getSign()
 	{
 		return mSign;
+	}
+
+	private static String joinFrom(String[] args, int start)
+	{
+		if (start >= args.length)
+			return "";
+		return String.join(" ", java.util.Arrays.copyOfRange(args, start, args.length));
 	}
 }

@@ -3,12 +3,12 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>au.com.addstar</groupId>
   <artifactId>SuperSigns</artifactId>
-  <version>1.1.0-SNAPSHOT</version>
+  <version>1.2.0-SNAPSHOT</version>
   <name>SuperSigns</name>
   <scm>
-    <connection>scm:git:git@github.com:AddstarMC/Colormatch.git</connection>
-    <developerConnection>scm:git:git@github.com:AddstarMC/Colormatch.git</developerConnection>
-    <url>https://github.com/AddstarMC/Colormatch</url>
+    <connection>scm:git:git@github.com:AddstarMC/SuperSigns.git</connection>
+    <developerConnection>scm:git:git@github.com:AddstarMC/SuperSigns.git</developerConnection>
+    <url>https://github.com/AddstarMC/SuperSigns</url>
     <tag>HEAD</tag>
   </scm>
   <properties>
@@ -16,89 +16,60 @@
     <build.number/>
     <plugin.version>${project.version}-${build.number}</plugin.version>
     <maven.javadoc.failOnError>false</maven.javadoc.failOnError>
-    <spigot.api.version>1.14</spigot.api.version>
-    <spigot.version>${spigot.api.version}.4-R0.1-SNAPSHOT</spigot.version>
+    <paper.api.version>1.21</paper.api.version>
+    <paper.version>1.21.4-R0.1-SNAPSHOT</paper.version>
   </properties>
-  <developers>
-    <developer>
-      <id>AddstarMC</id>
-      <name>AddstarMC</name>
-      <url>http://github.com/AddstarMC</url>
-      <roles>
-        <role>developer</role>
-        <role>maintainer</role>
-      </roles>
-      <timezone>10</timezone>
-    </developer>
-  </developers>
   <repositories>
     <repository>
-      <id>spigot-repo</id>
-      <url>https://hub.spigotmc.org/nexus/content/groups/public</url>
-    </repository>
-    <repository>
-        <id>sonatype-snapshots</id>
-        <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
-        <snapshots>
-            <enabled>true</enabled>
-        </snapshots>
-        <releases>
-            <enabled>false</enabled>
-        </releases>
-    </repository>
-    <!-- Addstar repos -->
-    <repository>
-      <id>addstar-repo</id>
-      <url>http://maven.addstar.com.au/artifactory/ext-release-local</url>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
+      <id>papermc</id>
+      <url>https://repo.papermc.io/repository/maven-public/</url>
     </repository>
     <repository>
       <id>addstar-snapshot-repo</id>
-      <url>http://maven.addstar.com.au/artifactory/ext-snapshot-local</url>
+      <url>https://maven.addstar.com.au/artifactory/all-snapshot</url>
       <snapshots>
         <enabled>true</enabled>
       </snapshots>
-      <releases>
-        <enabled>false</enabled>
-      </releases>
+    </repository>
+    <repository>
+      <id>addstar-repo</id>
+      <url>https://maven.addstar.com.au/artifactory/all-release</url>
     </repository>
   </repositories>
   <dependencies>
-  	<dependency>
-  		<groupId>org.bukkit</groupId>
-  		<artifactId>bukkit</artifactId>
-  		<version>${spigot.version}</version>
-  	</dependency>
+    <dependency>
+      <groupId>io.papermc.paper</groupId>
+      <artifactId>paper-api</artifactId>
+      <version>${paper.version}</version>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
   <build>
     <resources>
       <resource>
-      	<directory>src/main/resources</directory>
-      	<filtering>true</filtering>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
       </resource>
     </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.8.1</version>
+        <version>3.13.0</version>
         <configuration>
-          <source>1.8</source>
-          <target>1.8</target>
+          <release>21</release>
         </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-source-plugin</artifactId>
-        <version>3.1.0</version>
+        <version>3.3.1</version>
         <executions>
           <execution>
             <id>attach-sources</id>
             <phase>package</phase>
             <goals>
-              <goal>jar</goal>
+              <goal>jar-no-fork</goal>
             </goals>
           </execution>
         </executions>

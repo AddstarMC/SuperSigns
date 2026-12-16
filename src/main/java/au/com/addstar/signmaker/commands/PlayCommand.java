@@ -4,7 +4,6 @@ import java.io.File;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.apache.commons.lang.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 
@@ -55,7 +54,7 @@ public class PlayCommand implements ICommand
 		if (args.length == 0)
 			return false;
 		
-		File file = new File(SignMakerPlugin.getScriptsFolder(), StringUtils.join(args, ' '));
+		File file = new File(SignMakerPlugin.getScriptsFolder(), String.join(" ", args));
 		
 		if (!file.exists())
 			throw new BadArgumentException(0, "Unknown script file " + file.getPath());

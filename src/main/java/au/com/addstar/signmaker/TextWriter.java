@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 
-import org.apache.commons.lang.Validate;
+import com.google.common.base.Preconditions;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -129,7 +129,7 @@ public class TextWriter {
    * @return StoredBlocks
    */
   public static StoredBlocks makeText(String text, BlockFace face, CharSet set, Material material) {
-    Validate.isTrue(face == BlockFace.EAST || face == BlockFace.WEST
+    Preconditions.checkArgument(face == BlockFace.EAST || face == BlockFace.WEST
             || face == BlockFace.NORTH || face == BlockFace.SOUTH,
         "Can only use North, East, South, or West direction.");
     CharDef space = set.getChar(' ');
