@@ -340,6 +340,7 @@ public class TextWriter {
    * Reload the font files
    */
   public static void reloadFonts() {
+    SignMakerPlugin plugin = SignMakerPlugin.instance;
     mFonts.clear();
     File[] files = SignMakerPlugin.getFontFolder().listFiles();
     if (files != null && files.length > 0) {
@@ -347,18 +348,14 @@ public class TextWriter {
         try {
           CharSet font = CharSet.load(file);
           mFonts.put(font.getName().toLowerCase(), font);
-          System.out.println("Loaded Font " + font.getName());
+          plugin.getLogger().info("Loaded font " + font.getName());
         } catch (IllegalArgumentException e) {
-          System.out.println("Failed to load font " + file.getPath());
-          System.out.println(e.getMessage());
+          plugin.getLogger().warning("Failed to load font " + file.getPath() + ": " + e.getMessage());
         } catch (IOException e) {
-          System.out.println("Failed to load font " + file.getPath());
-          e.printStackTrace();
+          plugin.getLogger().log(Level.WARNING, "Failed to load font " + file.getPath(), e);
         }
       }
     }
-
-    SignMakerPlugin plugin = SignMakerPlugin.instance;
 
     InputStream fontsList = plugin.getResource("fonts.txt");
     if (fontsList == null) {
@@ -383,15 +380,14 @@ public class TextWriter {
           CharSet font = CharSet.load(fontFile);
           if (!mFonts.containsKey(font.getName())) {
             mFonts.put(font.getName().toLowerCase(), font);
-            System.out.println("Loaded Font " + font.getName());
+            plugin.getLogger().info("Loaded font " + font.getName());
           }
         } catch (IllegalArgumentException e) {
-          System.out.println("Failed to load internal font " + path);
-          System.out.println(e.getMessage());
+          plugin.getLogger().warning("Failed to load internal font " + path + ": " + e.getMessage());
         }
       }
     } catch (IOException e) {
-      e.printStackTrace();
+      plugin.getLogger().log(Level.WARNING, "Failed to read the internal font list", e);
     }
   }
 
