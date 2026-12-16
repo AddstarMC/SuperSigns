@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 
 import au.com.addstar.signmaker.SignMakerPlugin;
@@ -67,7 +68,7 @@ public class UndoCommand implements ICommand
 			SignMakerPlugin.instance.saveSign(name);
 		}
 		
-		sender.sendMessage(ChatColor.GREEN + "Last sign undone");
+		sender.sendMessage(Component.text("Last sign undone", NamedTextColor.GREEN));
 		
 		return true;
 	}

@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 
 import au.com.addstar.signmaker.CharSet;
@@ -55,12 +56,12 @@ public class ListFontsCommand implements ICommand
 		
 		List<String> fontNames = TextWriter.getFonts();
 		
-		sender.sendMessage(ChatColor.GOLD + "Fonts available: " + ChatColor.RED + fontNames.size());
+		sender.sendMessage(Component.text("Fonts available: ", NamedTextColor.GOLD).append(Component.text(fontNames.size(), NamedTextColor.RED)));
 		
 		for(String fontName : fontNames)
 		{
 			CharSet font = TextWriter.getFont(fontName);
-			sender.sendMessage(ChatColor.GRAY + " " + fontName + " " + ChatColor.YELLOW + "height: " + ChatColor.GRAY + font.getHeight() + ChatColor.YELLOW);
+			sender.sendMessage(Component.text(" " + fontName + " ", NamedTextColor.GRAY).append(Component.text("height: ", NamedTextColor.YELLOW)).append(Component.text(font.getHeight(), NamedTextColor.GRAY)));
 		}
 		
 		return true;

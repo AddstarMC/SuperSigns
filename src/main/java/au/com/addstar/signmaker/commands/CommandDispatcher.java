@@ -9,8 +9,12 @@ import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
+
+import static net.kyori.adventure.text.Component.text;
 
 
 /**
@@ -111,58 +115,58 @@ public class CommandDispatcher
 			if(com == mDefaultCommand)
 				displayUsage(sender, parent, label, subCommand);
 			else
-				sender.sendMessage(ChatColor.RED + String.format("%s %s cannot be called from the %s", label, subCommand, CommandSenderType.from(sender)));
+				sender.sendMessage(text(String.format("%s %s cannot be called from the %s", label, subCommand, CommandSenderType.from(sender)), NamedTextColor.RED));
 			return true;
 		}
 		
 		// Check that they have permission
 		if(com.getPermission() != null && !sender.hasPermission(com.getPermission()))
 		{
-			sender.sendMessage(ChatColor.RED + String.format("You do not have permission to use %s %s", label, subCommand));
+			sender.sendMessage(text(String.format("You do not have permission to use %s %s", label, subCommand), NamedTextColor.RED));
 			return true;
 		}
 		
 		try
 		{
 			if(!com.onCommand(sender, parent, subCommand, subArgs))
-				sender.sendMessage(ChatColor.RED + "Usage: " + parent + com.getUsageString(subCommand, sender));
+				sender.sendMessage(text("Usage: " + parent + com.getUsageString(subCommand, sender), NamedTextColor.RED));
 		}
 		catch(BadArgumentException e)
 		{
-			StringBuilder cmdString = new StringBuilder(ChatColor.GRAY + parent);
+			TextComponent.Builder cmdString = Component.text().color(NamedTextColor.GRAY).append(text(parent));
 			for(int i = 0; i < args.length; ++i)
 			{
 				if(i == e.getArgument() + 1)
-					cmdString.append(ChatColor.RED).append(args[i]).append(ChatColor.GRAY);
+					cmdString.append(text(args[i], NamedTextColor.RED));
 				else
-					cmdString.append(args[i]);
+					cmdString.append(text(args[i]));
 				
-				cmdString.append(" ");
+				cmdString.append(text(" "));
 			}
 			
 			if(e.getArgument() >= args.length - 1)
-				cmdString.append(ChatColor.RED + "?");
+				cmdString.append(text("?", NamedTextColor.RED));
 			
-			sender.sendMessage(ChatColor.RED + "Error in command: " + cmdString);
-			sender.sendMessage(ChatColor.RED + " " + e.getMessage());
+			sender.sendMessage(text("Error in command: ", NamedTextColor.RED).append(cmdString.build()));
+			sender.sendMessage(text(" " + e.getMessage(), NamedTextColor.RED));
 			
 			for(String line : e.getInfoLines())
-				sender.sendMessage(ChatColor.GRAY + " " + line);
+				sender.sendMessage(text(" " + line, NamedTextColor.GRAY));
 		}
 		catch(IllegalArgumentException e)
 		{
-			sender.sendMessage(ChatColor.RED + e.getMessage());
+			sender.sendMessage(text(String.valueOf(e.getMessage()), NamedTextColor.RED));
 		}
 		catch(IllegalStateException e)
 		{
-			sender.sendMessage(ChatColor.RED + e.getMessage());
+			sender.sendMessage(text(String.valueOf(e.getMessage()), NamedTextColor.RED));
 		}
 		
 		return true;
 	}
 	private void displayUsage(CommandSender sender, String parent, String label, String subcommand)
 	{
-		StringBuilder usage = new StringBuilder();
+		TextComponent.Builder usage = Component.text();
 		
 		boolean first = true;
 		boolean odd = true;
@@ -177,32 +181,29 @@ public class CommandDispatcher
 			if(command.getPermission() != null && !sender.hasPermission(command.getPermission()))
 				continue;
 			
-			if(odd)
-				usage.append(ChatColor.WHITE);
-			else
-				usage.append(ChatColor.GRAY);
+			NamedTextColor color = odd ? NamedTextColor.WHITE : NamedTextColor.GRAY;
 			odd = !odd;
 			
 			if(first)
-				usage.append(command.getName());
+				usage.append(text(command.getName(), color));
 			else
-				usage.append(", ").append(command.getName());
+				usage.append(text(", " + command.getName(), color));
 			
 			first = false;
 		}
 		
 		if(subcommand != null)
-			sender.sendMessage(ChatColor.RED + "Unknown command: " + ChatColor.RESET + parent + ChatColor.GOLD + subcommand);
+			sender.sendMessage(text("Unknown command: ", NamedTextColor.RED).append(text(parent, NamedTextColor.WHITE)).append(text(subcommand, NamedTextColor.GOLD)));
 		else
-			sender.sendMessage(ChatColor.RED + "No command specified: " + ChatColor.RESET + parent + ChatColor.GOLD + "<command>");
+			sender.sendMessage(text("No command specified: ", NamedTextColor.RED).append(text(parent, NamedTextColor.WHITE)).append(text("<command>", NamedTextColor.GOLD)));
 
 		if(!first)
 		{
-			sender.sendMessage("Valid commands are:");
-			sender.sendMessage(usage.toString());
+			sender.sendMessage(text("Valid commands are:"));
+			sender.sendMessage(usage.build());
 		}
 		else
-			sender.sendMessage("There are no commands available to you");
+			sender.sendMessage(text("There are no commands available to you"));
 		
 		
 	}
@@ -282,27 +283,34 @@ public class CommandDispatcher
 		return results;
 	}
 	
-	public static String colorUsage(String usage)
+	/**
+	 * Colours a usage string: optional arguments green, required arguments gold, the rest yellow.
+	 */
+	public static Component colorUsage(String usage)
 	{
 		Matcher matcher = usageArgumentPattern.matcher(usage);
-		StringBuffer buffer = new StringBuffer();
+		TextComponent.Builder builder = Component.text().color(NamedTextColor.YELLOW);
+		int last = 0;
 		
 		while(matcher.find())
 		{
-			String str;
-			if(matcher.group(1) != null)
-				str = ChatColor.GREEN + matcher.group(1);
-			else if(matcher.group(2) != null)
-				str = ChatColor.GREEN + matcher.group(2);
-			else
-				str = ChatColor.GOLD + matcher.group(3);
+			if(matcher.start() > last)
+				builder.append(text(usage.substring(last, matcher.start())));
 			
-			matcher.appendReplacement(buffer, str);
+			if(matcher.group(1) != null)
+				builder.append(text(matcher.group(1), NamedTextColor.GREEN));
+			else if(matcher.group(2) != null)
+				builder.append(text(matcher.group(2), NamedTextColor.GREEN));
+			else
+				builder.append(text(matcher.group(3), NamedTextColor.GOLD));
+			
+			last = matcher.end();
 		}
 		
-		matcher.appendTail(buffer);
+		if(last < usage.length())
+			builder.append(text(usage.substring(last)));
 		
-		return buffer.toString();
+		return builder.build();
 	}
 	
 	private class InternalHelp implements ICommand
@@ -349,20 +357,20 @@ public class CommandDispatcher
 			if(args.length != 0)
 				return false;
 			
-			sender.sendMessage("");
-			sender.sendMessage(ChatColor.YELLOW + parent + ChatColor.GOLD + "<command>");
-			sender.sendMessage(ChatColor.GRAY + "\u25B7 " + mRootCommandDescription);
-			sender.sendMessage(ChatColor.YELLOW + "Available commands:");
+			sender.sendMessage(Component.empty());
+			sender.sendMessage(text(parent, NamedTextColor.YELLOW).append(text("<command>", NamedTextColor.GOLD)));
+			sender.sendMessage(text("\u25B7 " + mRootCommandDescription, NamedTextColor.GRAY));
+			sender.sendMessage(text("Available commands:", NamedTextColor.YELLOW));
 			
 			if(mDefaultCommand != null)
 			{
 				if(mDefaultCommand.getAllowedSenders().contains(CommandSenderType.from(sender)) && (mDefaultCommand.getPermission() == null || sender.hasPermission(mDefaultCommand.getPermission())))
 				{
-					sender.sendMessage(ChatColor.WHITE + parent + ChatColor.YELLOW + colorUsage(mDefaultCommand.getUsageString(mDefaultCommand.getName(), sender)));
+					sender.sendMessage(text(parent, NamedTextColor.WHITE).append(colorUsage(mDefaultCommand.getUsageString(mDefaultCommand.getName(), sender))));
 					
 					String[] descriptionLines = mDefaultCommand.getDescription().split("\n");
 					for(String line : descriptionLines)
-						sender.sendMessage(ChatColor.GRAY + " \u25B7 " + line);
+						sender.sendMessage(text(" \u25B7 " + line, NamedTextColor.GRAY));
 				}
 			}
 			
@@ -376,11 +384,11 @@ public class CommandDispatcher
 					continue;
 				
 				
-				sender.sendMessage(" " + ChatColor.WHITE + parent + ChatColor.YELLOW + colorUsage(command.getUsageString(command.getName(), sender)));
+				sender.sendMessage(text(" ").append(text(parent, NamedTextColor.WHITE)).append(colorUsage(command.getUsageString(command.getName(), sender))));
 				
 				String[] descriptionLines = command.getDescription().split("\n");
 				for(String line : descriptionLines)
-					sender.sendMessage(ChatColor.GRAY + " \u25B7 " + line);
+					sender.sendMessage(text(" \u25B7 " + line, NamedTextColor.GRAY));
 			}
 			return true;
 		}

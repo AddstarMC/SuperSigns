@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -65,8 +66,8 @@ public class ChangeTextCommand implements ICommand
 		
 		if(sign.getCurrentTransition() != null)
 		{
-			sender.sendMessage(ChatColor.RED + "A transition is already in progress for that sign.");
-			sender.sendMessage(ChatColor.GRAY + "Either wait, or use " + ChatColor.YELLOW + parent + "cancel " + args[0]);
+			sender.sendMessage(Component.text("A transition is already in progress for that sign.", NamedTextColor.RED));
+			sender.sendMessage(Component.text("Either wait, or use ", NamedTextColor.GRAY).append(Component.text(parent + "cancel " + args[0], NamedTextColor.YELLOW)));
 			return true;
 		}
 		
@@ -115,7 +116,7 @@ public class ChangeTextCommand implements ICommand
 		
 		plugin.saveSign(args[0]);
 		if(sender instanceof Player)
-			sender.sendMessage(ChatColor.GREEN + "Sign Changed");
+			sender.sendMessage(Component.text("Sign Changed", NamedTextColor.GREEN));
 		return true;
 	}
 

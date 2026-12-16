@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.block.BlockFace;
 import org.bukkit.command.CommandSender;
@@ -105,7 +106,7 @@ public class WriteCommand implements ICommand
 		
 		BlockFace face = TextWriter.rotateRight(TextWriter.lookToFace(((Player)sender).getLocation().getYaw()));
 		
-		sender.sendMessage(ChatColor.GREEN + "Creating text '" + text + "' at your location using justification " + justification.name() + " with font " + set.getName() + " using material " + type.name());
+		sender.sendMessage(Component.text("Creating text '" + text + "' at your location using justification " + justification.name() + " with font " + set.getName() + " using material " + type.name(), NamedTextColor.GREEN));
 		
 		TextSign temp = new TextSign(((Player)sender).getLocation(), face, set.getName());
 		temp.setMaterial(type);

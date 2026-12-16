@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -64,7 +65,7 @@ public class RedrawCommand implements ICommand
 		sign.redraw();
 		
 		if(sender instanceof Player)
-			sender.sendMessage(ChatColor.GREEN + "Sign Redrawn");
+			sender.sendMessage(Component.text("Sign Redrawn", NamedTextColor.GREEN));
 		return true;
 	}
 

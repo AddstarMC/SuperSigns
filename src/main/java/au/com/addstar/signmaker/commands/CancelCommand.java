@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 
 import au.com.addstar.signmaker.SignMakerPlugin;
@@ -68,7 +69,7 @@ public class CancelCommand implements ICommand
 			sign.redraw();
 		}
 		
-		sender.sendMessage(ChatColor.GREEN + "Transition cancelled");
+		sender.sendMessage(Component.text("Transition cancelled", NamedTextColor.GREEN));
 		return true;
 	}
 

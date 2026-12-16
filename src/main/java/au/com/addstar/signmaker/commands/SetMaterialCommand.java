@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -74,7 +75,7 @@ public class SetMaterialCommand implements ICommand
 		sign.redraw();
 		plugin.saveSign(args[0]);
 		if(sender instanceof Player)
-			sender.sendMessage(ChatColor.GREEN + "Sign Edited");
+			sender.sendMessage(Component.text("Sign Edited", NamedTextColor.GREEN));
 		return true;
 	}
 

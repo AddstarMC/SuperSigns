@@ -3,7 +3,8 @@ package au.com.addstar.signmaker.commands;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -116,7 +117,7 @@ public class CreateCommand implements ICommand
 		SignMakerPlugin.lastSign.put((Player)sender, sign);
 		SignMakerPlugin.lastSignName.put((Player)sender, args[0]);
 		
-		sender.sendMessage(ChatColor.GREEN + "Sign created");
+		sender.sendMessage(Component.text("Sign created", NamedTextColor.GREEN));
 		return true;
 	}
 
